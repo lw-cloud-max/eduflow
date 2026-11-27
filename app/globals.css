@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f9fb;
+  --foreground: #282b32;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-accent: #e77a43;
+  --color-ink: #282b32;
+  --color-muted: #6f7580;
+  --color-subtle: #767c86;
+  --color-line: #eaecef;
+  --color-canvas: #f8f9fb;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d9dce1 transparent;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #e77a43;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #fde4d5;
+}
+
+@layer components {
+  .sidebar {
+    @apply fixed inset-y-0 left-0 z-50 flex w-[244px] flex-col overflow-y-auto border-r border-line bg-white transition-transform duration-200;
+    transform: translateX(-100%);
+  }
+  .sidebar-open { transform: translateX(0); }
+  .brand-mark {
+    @apply flex size-9 items-center justify-center rounded-[10px] bg-accent text-white;
+    box-shadow: 0 3px 8px #e77a4324;
+  }
+  .nav-link {
+    @apply relative flex min-h-11 items-center gap-3 rounded-lg px-4 py-3 text-[12px] font-medium text-muted transition-colors hover:bg-canvas hover:text-ink;
+  }
+  .nav-link-active {
+    @apply bg-[#fdf0e8] text-[#d76a35] hover:bg-[#fdf0e8] hover:text-[#d76a35];
+  }
+  .topbar {
+    @apply relative z-20 flex h-[76px] items-center justify-between gap-4 border-b border-line bg-white px-4 sm:px-7 lg:px-8 xl:px-10;
+  }
+  .icon-button {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-canvas hover:text-ink;
+  }
+  .avatar {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold;
+  }
+  .avatar-admin {
+    background: #f1e5da;
+    color: #8b654d;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1px #ece3da;
+  }
+  .panel {
+    @apply min-w-0 rounded-xl border border-line bg-white;
+    box-shadow: 0 2px 3px #242b3602;
+  }
+  .panel-heading {
+    @apply flex items-center justify-between gap-3 px-5 pt-5 sm:px-6;
+  }
+  .panel-title { @apply text-[13px] font-semibold tracking-[-0.2px]; }
+  .panel-subtitle { @apply mt-1 text-[10px] leading-relaxed text-muted; }
+  .button {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white px-3.5 py-2 text-[11px] font-medium text-ink transition-colors hover:bg-canvas;
+  }
+  .button-primary {
+    @apply border-[#c55c2c] bg-[#c55c2c] text-white hover:border-[#b04f22] hover:bg-[#b04f22];
+    box-shadow: 0 2px 3px #b9621820;
+  }
+  .text-link {
+    @apply inline-flex shrink-0 items-center gap-1.5 text-[10px] font-medium text-[#b95628] transition-colors hover:text-[#99451f];
+  }
+  .tone-orange { @apply bg-[#fff0e6] text-[#a85a2b]; }
+  .tone-purple { @apply bg-[#f2eefb] text-[#7c61a3]; }
+  .tone-blue { @apply bg-[#edf4fd] text-[#4776aa]; }
+  .tone-green { @apply bg-[#ebf7f1] text-[#36795b]; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[9px] font-medium; }
+  .modal {
+    @apply fixed m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-line bg-white text-ink shadow-2xl;
+  }
+  .modal::backdrop {
+    background: #20242e55;
+    backdrop-filter: blur(4px);
+  }
+  .skip-link { @apply fixed -top-20 left-4 z-[100] rounded-lg bg-ink px-4 py-3 text-sm text-white focus:top-4; }
+  .directory-table { @apply w-full whitespace-nowrap text-left text-xs; }
+  .directory-table th { @apply border-y border-line bg-canvas/70 px-6 py-3.5 text-[10px] font-medium text-muted; }
+  .directory-table td { @apply border-b border-line px-6 py-4 text-muted; }
+  .directory-table tbody tr:last-child td { @apply border-b-0; }
+}
+
+@media (min-width: 1024px) {
+  .sidebar { transform: translateX(0); }
+}
+
+@media (max-width: 1023px) {
+  .sidebar:not(.sidebar-open) { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
