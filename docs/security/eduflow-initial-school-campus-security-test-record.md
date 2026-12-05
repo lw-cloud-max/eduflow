@@ -102,3 +102,54 @@ Note: This verification concerns TRUNCATE and TRIGGER privileges.
 It does not establish that service_role has no other database access
 or bypass capabilities. Further privilege and authorization reviews
 are still required.
+
+## Migration 013 — User Profile Security
+
+Migration:
+`20261205001300_secure_user_profiles.sql`
+
+### Implemented protections
+
+- Authenticated users can SELECT only their own profiles.
+- Authenticated users can UPDATE only full_name and avatar_url.
+- Users cannot directly modify user_id, created_at, or updated_at.
+- Users cannot INSERT or DELETE profiles directly.
+- A database trigger automatically updates updated_at.
+- Direct execution of set_profile_updated_at() is restricted to postgres.
+
+### Security test results
+
+| Test | Result |
+|---|---|
+| User A reads own profile | PASS |
+| User A cannot read User B profile | PASS |
+| User A updates own profile | PASS |
+| User A cannot update User B profile | PASS |
+| User A cannot update user_id | PASS |
+| User A cannot update updated_at directly | PASS |
+| Authenticated users cannot INSERT profiles | PASS |
+| Authenticated users cannot DELETE profiles | PASS |
+| Timestamp trigger configuration | PASS |
+| Function execution privileges | PASS |
+
+### Test accounts
+
+- User A: Synthetic development account.
+- User B: Synthetic development account.
+
+### Test methodology
+
+Tests used simulated authenticated PostgreSQL sessions with
+SET LOCAL ROLE authenticated and simulated JWT subject claims.
+
+Changes were executed inside transactions and rolled back.
+
+The DELETE protection was verified using has_table_privilege()
+rather than executing a DELETE statement.
+
+These tests verify database-level protections. Real Supabase
+Auth and API integration tests remain outstanding.
+
+### Status
+
+Migration 013 passed the initial database-level security checks.
